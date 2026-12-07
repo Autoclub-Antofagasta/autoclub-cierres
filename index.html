@@ -321,7 +321,7 @@ ul.ins{margin:8px 0 0;padding-left:1.1rem;font-size:.88rem;display:grid;gap:4px}
   }
   function pintar() {
     const m = M.find(x => x.periodo === selM.value), c = M.find(x => x.periodo === selC.value);
-    document.getElementById('rango').textContent = `${m.etiqueta} · ventas del ${fmtF(m.ventas_dia[0].f)} al ${fmtF(m.ventas_dia[m.ventas_dia.length - 1].f)} · compras ${m.fuentes.compras.match(/facturas (.*)$/)[1].replace(' a ', ' al ')}`;
+    document.getElementById('rango').textContent = `${m.etiqueta}${m.provisorio ? ' (PROVISORIO)' : ''} · ventas del ${fmtF(m.ventas_dia[0].f)} al ${fmtF(m.ventas_dia[m.ventas_dia.length - 1].f)} · compras ${m.fuentes.compras.match(/facturas (.*)$/)[1].replace(' a ', ' al ')}`;
     selM.parentElement.hidden = selC.parentElement.hidden = vista === 'meses';
     cuerpo.innerHTML = '';
     ({ resumen: vResumen, ventas: vVentas, costos: vCostos, personal: vPersonal, rent: vRent })[vista] ? ({ resumen: vResumen, ventas: vVentas, costos: vCostos, personal: vPersonal, rent: vRent })[vista](m, c, cuerpo) : vMeses(cuerpo);
